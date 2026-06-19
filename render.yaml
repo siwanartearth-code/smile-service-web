@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: smile-service-web
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://smile-service-api.onrender.com
+      - key: VITE_LINE_OA_ID
+        value: "@your_line_oa_id"
+      - key: VITE_ADMIN_PASSWORD
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
